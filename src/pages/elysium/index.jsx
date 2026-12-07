@@ -234,7 +234,7 @@ function StoryImages({ chapter }) {
   if (chapter.labels) {
     return (
       <div className="relative overflow-hidden rounded-sm border border-white/10">
-        <img src={chapter.images[0]} alt="Antes y después de Swagger" className="w-full" loading="lazy" />
+        <img src={chapter.images[0]} alt="Antes y después de Swagger" width={1290} height={1032} className="w-full" loading="lazy" />
         <span className="absolute bottom-3 left-3 bg-black/70 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em]">
           Antes
         </span>
@@ -370,6 +370,8 @@ export default function ElysiumPage() {
             <img
               src={`${IMG}/hero.jpg`}
               alt={`${CONFIG.coach}, coach de ${CONFIG.program}`}
+              width={1290}
+              height={1514}
               className="w-full mix-blend-lighten [mask-image:radial-gradient(ellipse_62%_58%_at_55%_45%,#000_45%,transparent_100%)]"
             />
             <span
@@ -472,6 +474,8 @@ export default function ElysiumPage() {
                 <img
                   src={`${IMG}/espalda.jpg`}
                   alt={`Espalda de ${CONFIG.coach}`}
+                  width={1290}
+                  height={1447}
                   loading="lazy"
                   className="relative w-full rounded-sm border border-white/10"
                 />
@@ -559,6 +563,8 @@ export default function ElysiumPage() {
               <img
                 src={`${IMG}/logo.jpg`}
                 alt={`Logo de ${CONFIG.program}`}
+                width={1327}
+                height={1185}
                 className="mx-auto w-40 [mask-image:radial-gradient(closest-side,#000_70%,transparent)] md:w-56"
               />
               <p className={`${eyebrow} mt-8`}>Lugares limitados</p>
