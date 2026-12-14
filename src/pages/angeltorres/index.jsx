@@ -54,6 +54,7 @@ const PLANS = [
     ],
     close: "No se trata solamente de entregarte un plan. Se trata de acompañarte mientras construyes resultados.",
     cta: "Quiero mi asesoría 1-1",
+    img: "banca.jpg",
     featured: true,
   },
   {
@@ -69,6 +70,7 @@ const PLANS = [
     ],
     close: "Recibes las herramientas necesarias para trabajar por tu cuenta, sin seguimiento continuo.",
     cta: "Quiero mi plan personalizado",
+    img: "remo.jpg",
   },
   {
     name: "Guías Inquebrantables",
@@ -84,6 +86,7 @@ const PLANS = [
     ],
     close: "Una alternativa accesible para aprender y comenzar a construir tu propio camino. Tú ejecutas. Tú aprendes. Tú construyes.",
     cta: "Quiero mi guía",
+    img: "telefono.jpg",
   },
 ];
 
@@ -108,9 +111,9 @@ const GALLERY = [
   { src: "espalda.jpg", alt: "Ángel entrenando espalda" },
   { src: "cable.jpg", alt: "Ángel en la máquina de poleas" },
   { src: "perfil.jpg", alt: "Ángel de perfil en el gym" },
-  { src: "remo.jpg", alt: "Ángel haciendo remo" },
   { src: "tank.jpg", alt: "Espalda de Ángel" },
   { src: "curl.jpg", alt: "Ángel haciendo curl en polea" },
+  { src: "pose-frente.jpg", alt: "Ángel posando frente al espejo" },
   { src: "mancuerna.jpg", alt: "Mancuerna en el gym" },
 ];
 
@@ -230,26 +233,32 @@ export default function AngelTorresPage() {
 
       {/* Intro */}
       <section className="border-t border-white/5 py-24 md:py-36">
-        <div className={wrap}>
-          <motion.h2 {...reveal} className={`${h2} max-w-[14ch]`} style={heading}>
-            Construye un físico que represente quién eres<span style={{ color: C.red }}>.</span>
-          </motion.h2>
-          <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-end">
-            <motion.p {...reveal} className="max-w-[38ch] text-lg font-light text-[#cfcac7]">
-              Existe un método para cada objetivo. El compromiso empieza contigo.
-            </motion.p>
-            <motion.ul {...reveal} className="border-t" style={{ borderColor: C.line }}>
-              {GOALS.map((g, i) => (
-                <li key={g} className="flex items-baseline justify-between border-b py-4" style={{ borderColor: C.line }}>
-                  <span className="text-xl font-semibold uppercase tracking-tight md:text-2xl" style={heading}>
-                    {g}
-                  </span>
-                  <span className="text-xs tabular-nums" style={{ color: C.mute }}>
-                    0{i + 1}
-                  </span>
-                </li>
-              ))}
-            </motion.ul>
+        <div className={`${wrap} grid gap-12 md:grid-cols-[0.85fr_1fr] md:items-center md:gap-20`}>
+          <motion.div {...reveal} className="relative aspect-[4/5] overflow-hidden md:aspect-[2/3]">
+            <Photo src="frente.jpg" alt={`${CONFIG.coach} posando en el gym`} className="object-[50%_30%]" />
+            <span className="absolute bottom-0 left-0 h-[3px] w-1/3" style={{ background: C.red }} />
+          </motion.div>
+          <div>
+            <motion.h2 {...reveal} className={`${h2} max-w-[14ch] !text-[clamp(36px,5.2vw,68px)]`} style={heading}>
+              Construye un físico que represente quién eres<span style={{ color: C.red }}>.</span>
+            </motion.h2>
+            <div className="mt-10 grid gap-8">
+              <motion.p {...reveal} className="max-w-[38ch] text-lg font-light text-[#cfcac7]">
+                Existe un método para cada objetivo. El compromiso empieza contigo.
+              </motion.p>
+              <motion.ul {...reveal} className="border-t" style={{ borderColor: C.line }}>
+                {GOALS.map((g, i) => (
+                  <li key={g} className="flex items-baseline justify-between border-b py-4" style={{ borderColor: C.line }}>
+                    <span className="text-xl font-semibold uppercase tracking-tight md:text-2xl" style={heading}>
+                      {g}
+                    </span>
+                    <span className="text-xs tabular-nums" style={{ color: C.mute }}>
+                      0{i + 1}
+                    </span>
+                  </li>
+                ))}
+              </motion.ul>
+            </div>
           </div>
         </div>
       </section>
@@ -279,7 +288,10 @@ export default function AngelTorresPage() {
                   className="relative flex flex-col p-8 md:p-10"
                   style={{ background: p.featured ? "#141010" : C.bg }}
                 >
-                  {p.featured && <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: C.red }} />}
+                  {p.featured && <span className="absolute inset-x-0 top-0 z-10 h-[3px]" style={{ background: C.red }} />}
+                  <div className="-mx-8 -mt-8 mb-8 aspect-[4/3] overflow-hidden md:-mx-10 md:-mt-10">
+                    <Photo src={p.img} alt={p.name} className={`object-[50%_35%] transition duration-700 hover:scale-105 ${p.featured ? "" : "opacity-80"}`} />
+                  </div>
                   <div className="flex items-baseline justify-between">
                     <span className="text-5xl font-extrabold tabular-nums" style={{ ...heading, color: p.featured ? C.red : "#3a3736" }}>
                       0{i + 1}
@@ -322,19 +334,44 @@ export default function AngelTorresPage() {
         </div>
       </section>
 
+      {/* Banda */}
+      <section aria-label="Frase" className="relative flex min-h-[80svh] items-end overflow-hidden md:min-h-[90svh]">
+        <Photo src="vuelta.jpg" alt="" className="absolute inset-0 object-[50%_40%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/30 to-[#0a0a0a]/60" />
+        <motion.div {...reveal} className={`${wrap} relative pb-16 md:pb-24`}>
+          <p className="m-0 max-w-[18ch] text-[clamp(32px,5.6vw,72px)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em]" style={heading}>
+            Tú ejecutas.
+            <br />
+            Tú aprendes.
+            <br />
+            Tú construyes<span style={{ color: C.red }}>.</span>
+          </p>
+        </motion.div>
+      </section>
+
       {/* Sobre mí */}
       <section id="sobre-mi" className="scroll-mt-16 border-t border-white/5 py-24 md:py-36">
         <div className={`${wrap} grid gap-14 md:grid-cols-[1fr_1.1fr] md:gap-20`}>
           <div className="md:sticky md:top-28 md:self-start">
             <div className="grid grid-cols-[1fr_1.35fr] items-end gap-3">
-              <motion.figure {...reveal} className="m-0">
-                <div className="aspect-[3/4] overflow-hidden">
-                  <img src={`${IMG}/inicio.jpg`} alt="Ángel en sus inicios" width={720} height={960} loading="lazy" className="h-full w-full object-cover grayscale" />
-                </div>
-                <figcaption className={`${kicker} mt-3`} style={{ color: C.mute }}>
-                  El inicio
-                </figcaption>
-              </motion.figure>
+              <div className="grid gap-3">
+                <motion.figure {...reveal} className="m-0">
+                  <div className="aspect-[3/4] overflow-hidden">
+                    <img src={`${IMG}/inicio.jpg`} alt="Ángel en sus inicios" width={720} height={960} loading="lazy" className="h-full w-full object-cover grayscale" />
+                  </div>
+                  <figcaption className={`${kicker} mt-3`} style={{ color: C.mute }}>
+                    El inicio
+                  </figcaption>
+                </motion.figure>
+                <motion.figure {...reveal} transition={{ ...reveal.transition, delay: 0.1 }} className="m-0">
+                  <div className="aspect-[3/4] overflow-hidden">
+                    <img src={`${IMG}/escenario.jpg`} alt="Ángel en el escenario" width={738} height={1300} loading="lazy" className="h-full w-full object-cover object-[25%_40%] grayscale" />
+                  </div>
+                  <figcaption className={`${kicker} mt-3`} style={{ color: C.mute }}>
+                    En el escenario
+                  </figcaption>
+                </motion.figure>
+              </div>
               <motion.figure {...reveal} transition={{ ...reveal.transition, delay: 0.15 }} className="m-0">
                 <div className="aspect-[9/16] overflow-hidden">
                   <img src={`${IMG}/competencia.jpg`} alt="Ángel compitiendo a nivel nacional" width={900} height={1600} loading="lazy" className="h-full w-full object-cover object-top grayscale" />
@@ -399,25 +436,30 @@ export default function AngelTorresPage() {
               Más que entrenar. Aprender a progresar<span style={{ color: C.red }}>.</span>
             </h2>
           </motion.div>
-          <ol className="mt-16 border-t" style={{ borderColor: C.line }}>
-            {PRINCIPLES.map((p, i) => (
-              <motion.li
-                key={p.title}
-                {...reveal}
-                transition={{ ...reveal.transition, delay: i * 0.05 }}
-                className="group grid gap-3 border-b py-8 md:grid-cols-[120px_1fr_1.2fr] md:items-baseline md:gap-10 md:py-10"
-                style={{ borderColor: C.line }}
-              >
-                <span className="text-sm font-semibold tabular-nums" style={{ color: C.red }}>
-                  0{i + 1}
-                </span>
-                <h3 className="m-0 text-2xl font-extrabold uppercase tracking-tight md:text-4xl" style={heading}>
-                  {p.title}
-                </h3>
-                <p className="m-0 font-light text-[#cfcac7]">{p.text}</p>
-              </motion.li>
-            ))}
-          </ol>
+          <div className="mt-16 grid gap-12 md:grid-cols-[0.7fr_1.3fr] md:gap-16">
+            <motion.div {...reveal} className="aspect-[4/5] overflow-hidden md:sticky md:top-28 md:aspect-[2/3] md:self-start">
+              <Photo src="pose-gym.jpg" alt={`${CONFIG.coach} en el gym`} className="object-[50%_30%]" />
+            </motion.div>
+            <ol className="border-t" style={{ borderColor: C.line }}>
+              {PRINCIPLES.map((p, i) => (
+                <motion.li
+                  key={p.title}
+                  {...reveal}
+                  transition={{ ...reveal.transition, delay: i * 0.05 }}
+                  className="group grid gap-3 border-b py-8 md:grid-cols-[56px_1fr] md:items-baseline md:gap-x-6 md:py-9"
+                  style={{ borderColor: C.line }}
+                >
+                  <span className="text-sm font-semibold tabular-nums" style={{ color: C.red }}>
+                    0{i + 1}
+                  </span>
+                  <h3 className="m-0 text-2xl font-extrabold uppercase tracking-tight md:text-4xl" style={heading}>
+                    {p.title}
+                  </h3>
+                  <p className="m-0 font-light text-[#cfcac7] md:col-start-2">{p.text}</p>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
