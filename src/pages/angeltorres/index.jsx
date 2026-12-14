@@ -5,6 +5,8 @@ import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/600.css";
 import "@fontsource/outfit/800.css";
 import { ICONS } from "./icons";
+import Preloader from "./Preloader";
+import { usePreload } from "./usePreload";
 
 /**
  * Ángel Torres · Método Inquebrantable (entrenador online).
@@ -166,7 +168,22 @@ function Photo({ src, alt, className = "", ...rest }) {
   );
 }
 
+/** Lo que se ve al abrir la página; se descarga antes de quitar la pantalla de carga. */
+const FIRST = ["portada.jpg", "frente.jpg"].map((f) => `${IMG}/${f}`);
+/** El resto, en el orden en que aparece al bajar. */
+const REST = [
+  ...PLANS.map((p) => p.img),
+  "vuelta.jpg",
+  "inicio.jpg",
+  "escenario.jpg",
+  "competencia.jpg",
+  "pose-gym.jpg",
+  ...GALLERY.map((g) => g.src),
+  "pose-bn.jpg",
+].map((f) => `${IMG}/${f}`);
+
 export default function AngelTorresPage() {
+  const { ready, progress } = usePreload(FIRST, REST);
   const start = contact(`Hola ${CONFIG.coach}, quiero empezar con el ${CONFIG.method}`);
 
   return (
@@ -174,6 +191,8 @@ export default function AngelTorresPage() {
       className="min-h-screen overflow-x-clip text-[16px] leading-relaxed antialiased selection:bg-[#d7192b] selection:text-white"
       style={{ background: C.bg, color: C.ink, fontFamily: "'Geist Variable', Inter, sans-serif" }}
     >
+      <Preloader ready={ready} progress={progress} label={CONFIG.coach} accent={C.red} />
+
       {/* Header */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#0a0a0a]/75 backdrop-blur-md">
         <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
@@ -199,8 +218,9 @@ export default function AngelTorresPage() {
             alt={`${CONFIG.coach} en el gym`}
             width={1066}
             height={1600}
+            fetchPriority="high"
             initial={{ scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            animate={ready ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             className="h-full w-full object-cover object-[50%_30%] grayscale"
           />
@@ -209,7 +229,7 @@ export default function AngelTorresPage() {
 
         <div className={`${wrap} relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 md:justify-center md:pb-0`}>
           <div>
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3 }}>
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.9, delay: 0.3 }}>
               <Kicker>{CONFIG.coach} · Entrenador online</Kicker>
               <h1 className="m-0 mt-6 text-[9.6vw] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] md:text-[min(6.4vw,92px)]" style={heading}>
                 Método
@@ -234,9 +254,19 @@ export default function AngelTorresPage() {
       {/* Intro */}
       <section className="border-t border-white/5 py-24 md:py-36">
         <div className={`${wrap} grid gap-12 md:grid-cols-[0.85fr_1fr] md:items-center md:gap-20`}>
-          <motion.div {...reveal} className="relative aspect-[4/5] overflow-hidden md:aspect-[2/3]">
-            <Photo src="frente.jpg" alt={`${CONFIG.coach} posando en el gym`} className="object-[50%_30%]" />
-            <span className="absolute bottom-0 left-0 h-[3px] w-1/3" style={{ background: C.red }} />
+          {/* Foto a sangre hasta el borde de la pantalla, con corte diagonal: abajo en celular, hacia el texto en desktop. */}
+          <motion.div
+            {...reveal}
+            className="relative -mx-4 aspect-[4/5] md:-ml-[max(32px,calc((100vw-1200px)/2))] md:mr-0 md:aspect-auto md:h-[min(88svh,820px)]"
+          >
+            <div className="h-full w-full [clip-path:polygon(0_0,100%_0,100%_86%,0_100%)] md:[clip-path:polygon(0_0,100%_0,78%_100%,0_100%)]">
+              <Photo src="frente.jpg" alt={`${CONFIG.coach} posando en el gym`} className="object-[50%_30%]" />
+            </div>
+            {/* En celular la línea sigue el corte: con aspect 4/5 y 14% de caída, atan(0.14 × 5/4) ≈ 9.93°. */}
+            <span
+              className="absolute bottom-0 left-0 h-[3px] w-1/3 origin-bottom-left -rotate-[9.93deg] md:rotate-0"
+              style={{ background: C.red }}
+            />
           </motion.div>
           <div>
             <motion.h2 {...reveal} className={`${h2} max-w-[14ch] !text-[clamp(36px,5.2vw,68px)]`} style={heading}>
