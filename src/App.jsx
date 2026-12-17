@@ -17,6 +17,7 @@ import ElysiumLinksPage from './pages/elysium/links';
 import MoralattePage from './pages/moralatte';
 import DelicattoPage from './pages/delicatto';
 import AngelTorresPage from './pages/angeltorres';
+import AngelTorresLinksPage from './pages/angeltorres/links';
 
 const portfolioProjectRoutes = {
   "gym-coach": GymCoachPortfolioPage,
@@ -77,6 +78,10 @@ function App() {
 
   if (normalizedPath.toLowerCase() === "/angeltorres") {
     return <AngelTorresPage />;
+  }
+
+  if (normalizedPath.toLowerCase() === "/angeltorres/links") {
+    return <AngelTorresLinksPage />;
   }
 
   if (activeProject) {
